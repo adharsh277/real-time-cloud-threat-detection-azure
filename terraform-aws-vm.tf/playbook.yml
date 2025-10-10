@@ -1,0 +1,13 @@
+- name: Install and start NGINX
+  hosts: web
+  become: yes
+  tasks:
+    - name: Install NGINX
+      apt:
+        name: nginx
+        state: present
+
+    - name: Start service
+      service:
+        name: nginx
+        state: started
